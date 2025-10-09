@@ -1,4 +1,11 @@
-import { BeforeInsert, Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
+import {
+  BeforeInsert,
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+} from 'typeorm';
 import * as bcrypt from 'bcrypt';
 
 export enum Role {
@@ -23,6 +30,9 @@ export class User {
 
   @Column({ type: 'enum', enum: Role, default: Role.PEGAWAI })
   role: Role;
+
+  @Column({ nullable: true })
+  username: string;
 
   @CreateDateColumn()
   createdAt: Date;

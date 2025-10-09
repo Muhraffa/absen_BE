@@ -3,9 +3,10 @@ import { AuthService } from './auth.service';
 import { LoginDto } from '../users/dto/login.dto';
 import { AuthGuard } from '@nestjs/passport';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import { Roles } from 'src/common/decorators/roles.decorator';
-import { RolesGuard } from './guards/roles.guards';
+import { Roles } from '../common/decorators/roles.decorator';
+import { RolesGuard } from '../common/guards/roles.guard';
 import { Role } from '../users/user.entity';
+import { RegisterDto } from 'src/users/dto/register.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -43,4 +44,10 @@ export class AuthController {
   pegawaiOnly() {
     return { ok: true, message: 'Only PEGAWAI can access' };
   }
+
+  @Post('register')
+async register(@Body() dto: RegisterDto) {
+  return this.auth.register(dto);
+}
+
 }
